@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>هویت و تأیید موبایل</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E40AF}
+input{font-family:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FA; font-family: Vazirmatn, sans-serif; color: #0F172A; display: flex; flex-direction: column">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0; padding: 0 12px 12px">
+    <div style="height: 56px; display: flex; align-items: center; justify-content: space-between">
+      <a href="Main.dc.html" aria-label="بازگشت" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0F172A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+      <span style="font-size: 15px; font-weight: 700">هویت</span>
+      <span style="width: 44px; font-size: 12px; color: #475569; text-align: left">۱ از ۴</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 8px">
+      <span style="height: 4px; border-radius: 4px; background: #1D4ED8"></span><span style="height: 4px; border-radius: 4px; background: #E2E8F0"></span><span style="height: 4px; border-radius: 4px; background: #E2E8F0"></span><span style="height: 4px; border-radius: 4px; background: #E2E8F0"></span>
+    </div>
+  </header>
+  <main style="flex: 1; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 21px; font-weight: 800">بیمه‌گذار کیست؟</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #475569">نام شما از سامانه ثبت احوال خوانده می‌شود؛ لازم نیست تایپش کنید.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="nid" style="font-size: 13px; font-weight: 500">کد ملی</label>
+      <input id="nid" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="۱۰ رقم" style="height: 50px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0 14px; font-size: 16px; background: #FFFFFF; direction: ltr; text-align: right">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="dob" style="font-size: 13px; font-weight: 500">تاریخ تولد</label>
+      <input id="dob" inputmode="numeric" placeholder="۱۳۷۰/۰۱/۰۱" style="height: 50px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0 14px; font-size: 16px; background: #FFFFFF; direction: ltr; text-align: right">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="mob" style="font-size: 13px; font-weight: 500">شماره موبایل به نام خودتان</label>
+      <div style="display: flex; gap: 8px">
+        <input id="mob" inputmode="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" style="flex: 1; min-width: 0; height: 50px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0 14px; font-size: 16px; background: #FFFFFF; direction: ltr; text-align: right">
+        <button type="button" style="height: 50px; padding: 0 14px; border: 1px solid #1D4ED8; border-radius: 12px; background: #FFFFFF; color: #1D4ED8; font-family: inherit; font-size: 14px; font-weight: 700">ارسال کد</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label for="otp" style="font-size: 13px; font-weight: 500">کد تأیید پیامک‌شده</label>
+      <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="– – – –" style="height: 50px; box-sizing: border-box; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0 14px; font-size: 20px; letter-spacing: 10px; text-align: center; background: #FFFFFF; direction: ltr">
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #475569"><span>ارسال دوباره تا ۰۱:۴۵</span><a href="#">شماره را اشتباه زدم</a></div>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; background: #ECFDF5; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.7; color: #065F46">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>هویت تأیید شد: <b>[نام و نام خانوادگی از ثبت احوال]</b></span>
+    </div>
+  </main>
+  <footer style="padding: 16px 20px 24px; background: #FFFFFF; border-top: 1px solid #E2E8F0">
+    <a href="Property.dc.html" style="height: 52px; border-radius: 14px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">ادامه</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

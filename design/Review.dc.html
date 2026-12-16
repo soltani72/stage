@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خلاصه و پرداخت</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E40AF}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FA; font-family: Vazirmatn, sans-serif; color: #0F172A; display: flex; flex-direction: column">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0; padding: 0 12px 12px">
+    <div style="height: 56px; display: flex; align-items: center; justify-content: space-between">
+      <a href="Plan.dc.html" aria-label="بازگشت" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0F172A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+      <span style="font-size: 15px; font-weight: 700">مرور و پرداخت</span>
+      <span style="width: 44px; font-size: 12px; color: #475569; text-align: left">۴ از ۴</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 8px">
+      <span style="height: 4px; border-radius: 4px; background: #1D4ED8"></span><span style="height: 4px; border-radius: 4px; background: #1D4ED8"></span><span style="height: 4px; border-radius: 4px; background: #1D4ED8"></span><span style="height: 4px; border-radius: 4px; background: #1D4ED8"></span>
+    </div>
+  </header>
+  <main style="flex: 1; padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px">
+    <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 4px 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F1F5F9; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #475569">بیمه‌گذار</span><span style="font-size: 14px; font-weight: 700">[نام و نام خانوادگی] · کد ملی ***۴۵۶</span></div>
+        <a href="Identity.dc.html" style="font-size: 13px; flex: none">ویرایش</a>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F1F5F9; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #475569">ملک مورد بیمه (مسکونی)</span><span style="font-size: 14px; font-weight: 700; line-height: 1.6">[آدرس کد پستی ملک]</span></div>
+        <a href="Property.dc.html" style="font-size: 13px; flex: none">ویرایش</a>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F1F5F9; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #475569">محل سکونت بیمه‌گذار</span><span style="font-size: 14px; font-weight: 700; line-height: 1.6">[آدرس کد پستی محل سکونت]</span></div>
+        <a href="Property.dc.html" style="font-size: 13px; flex: none">ویرایش</a>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F1F5F9; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #475569">طرح</span><span style="font-size: 14px; font-weight: 700">حامی بیمه ایران · طرح نسترن · ساختمان تا ۴ میلیارد تومان</span></div>
+        <a href="Plan.dc.html" style="font-size: 13px; flex: none">ویرایش</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0"><span style="font-size: 12px; color: #475569">مدت پوشش</span><span style="font-size: 14px; font-weight: 700">[تاریخ شروع] تا [تاریخ پایان]</span></div>
+    </section>
+    <div style="font-size: 14px; font-weight: 700">روش پرداخت</div>
+    <div role="radiogroup" aria-label="روش پرداخت" style="display: flex; flex-direction: column; gap: 8px">
+      <button type="button" onClick="{{pickCash}}" aria-pressed="{{cashPressed}}" style="{{cashStyle}}">
+        <span style="font-size: 14px; font-weight: 700">پرداخت یکجا</span>
+        <span style="font-size: 14px; font-weight: 700">۵٬۸۳۸٬۰۳۰ تومان</span>
+      </button>
+      <button type="button" onClick="{{pickInst}}" aria-pressed="{{instPressed}}" style="{{instStyle}}">
+        <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px"><span style="font-size: 14px; font-weight: 700">قسطی با قسطا</span><span style="font-size: 12px; color: #475569">[تعداد] قسط ماهانه، [شرایط اعتبار]</span></span>
+        <span style="font-size: 14px; font-weight: 700">[مبلغ هر قسط]</span>
+      </button>
+    </div>
+    <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.8; min-height: 44px; cursor: pointer">
+      <input type="checkbox" checked="{{agree}}" onChange="{{toggle}}" style="width: 20px; height: 20px; accent-color: #1D4ED8; margin: 3px 0 0; flex: none">
+      <span>صحت اطلاعات بالا را تأیید می‌کنم و <a href="#">شرایط و استثنائات بیمه‌نامه</a> را خوانده‌ام.</span>
+    </label>
+  </main>
+  <footer style="padding: 14px 20px 24px; background: #FFFFFF; border-top: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; color: #475569">{{payLabel}}</span><span style="font-size: 18px; font-weight: 800">{{payAmount}}</span></div>
+    <div style="font-size: 12px; color: #475569; margin-top: -6px">{{payNote}}</div>
+    <sc-if value="{{agree}}" hint-placeholder-val="{{ true }}">
+      <a href="Done.dc.html" style="height: 52px; border-radius: 14px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{cta}}</a>
+    </sc-if>
+    <sc-if value="{{notAgree}}" hint-placeholder-val="{{ false }}">
+      <button type="button" disabled style="height: 52px; border: 0; border-radius: 14px; background: #CBD5E1; color: #334155; font-family: inherit; font-size: 16px; font-weight: 700">ابتدا اطلاعات را تأیید کنید</button>
+    </sc-if>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { m: 'cash', agree: true }; }
+  renderVals() {
+    const cash = this.state.m === 'cash';
+    const base = 'min-height: 60px; padding: 10px 14px; border-radius: 12px; font-family: inherit; color: #0F172A; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: right; cursor: pointer;';
+    const on = ' border: 2px solid #1D4ED8; background: #EFF6FF;';
+    const off = ' border: 1px solid #CBD5E1; background: #FFFFFF;';
+    return {
+      cashStyle: base + (cash ? on : off), instStyle: base + (cash ? off : on),
+      cashPressed: cash ? 'true' : 'false', instPressed: cash ? 'false' : 'true',
+      pickCash: () => this.setState({ m: 'cash' }), pickInst: () => this.setState({ m: 'inst' }),
+      agree: this.state.agree, notAgree: !this.state.agree,
+      toggle: () => this.setState({ agree: !this.state.agree }),
+      payLabel: cash ? 'مبلغ قابل پرداخت' : 'پیش‌پرداخت امروز',
+      payAmount: cash ? '۵٬۸۳۸٬۰۳۰ تومان' : '[مبلغ پیش‌پرداخت]',
+      payNote: cash ? 'حق بیمه ۵٬۳۰۷٬۳۰۰ + مالیات ۵۳۰٬۷۳۰ تومان' : 'باقی مبلغ در [تعداد] قسط',
+      cta: cash ? 'پرداخت و ثبت درخواست' : 'ادامه در قسطا'
+    };
+  }
+}
+</script>
+</body>
+</html>

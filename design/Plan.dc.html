@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>انتخاب طرح</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E40AF}
+</style>
+</helmet>
+<div dir="rtl" style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FA; font-family: Vazirmatn, sans-serif; color: #0F172A; display: flex; flex-direction: column">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0; padding: 0 12px 12px">
+    <div style="height: 56px; display: flex; align-items: center; justify-content: space-between">
+      <a href="Property.dc.html" aria-label="بازگشت" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #0F172A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+      <span style="font-size: 15px; font-weight: 700">طرح بیمه</span>
+      <span style="width: 44px; font-size: 12px; color: #475569; text-align: left">۳ از ۴</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 8px">
+      <span style="height: 4px; border-radius: 4px; background: #1D4ED8"></span><span style="height: 4px; border-radius: 4px; background: #1D4ED8"></span><span style="height: 4px; border-radius: 4px; background: #1D4ED8"></span><span style="height: 4px; border-radius: 4px; background: #E2E8F0"></span>
+    </div>
+  </header>
+  <main style="flex: 1; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 21px; font-weight: 800">سقف پوشش را انتخاب کنید</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #475569">طرح حامی بیمه ایران. عدد هر گزینه، سقف پوشش ساختمان است.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{plans}}" as="p" hint-placeholder-count="6">
+        <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="{{p.style}}">
+          <span style="font-size: 12px">{{p.name}}</span>
+          <span style="font-size: 15px; font-weight: 800">{{p.building}}</span>
+          <span style="font-size: 11px">میلیارد تومان</span>
+        </button>
+      </sc-for>
+    </div>
+    <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 14px; font-weight: 700; margin-bottom: 4px">سقف پوشش‌های طرح {{cur.name}}</div>
+      <sc-for list="{{cur.rows}}" as="r" hint-placeholder-count="7">
+        <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px solid #F1F5F9"><span style="color: #334155">{{r.label}}</span><span style="font-weight: 700">{{r.value}}</span></div>
+      </sc-for>
+      <div style="display: flex; gap: 16px; margin-top: 2px">
+        <button type="button" onClick="{{openCompare}}" style="min-height: 36px; padding: 0; border: 0; background: none; color: #1D4ED8; font-family: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">مقایسه همه طرح‌ها</button>
+        <button type="button" onClick="{{openTerms}}" style="min-height: 36px; padding: 0; border: 0; background: none; color: #1D4ED8; font-family: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">شرایط و استثنائات</button>
+      </div>
+    </section>
+  </main>
+  <footer style="padding: 14px 20px 24px; background: #FFFFFF; border-top: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; color: #475569">حق بیمه با مالیات</span><span style="font-size: 18px; font-weight: 800">{{cur.premium}} <span style="font-size: 12px; font-weight: 500">تومان</span></span></div>
+    <div style="font-size: 12px; color: #475569; margin-top: -6px">حق بیمه {{cur.net}} + مالیات {{cur.tax}} تومان</div>
+    <a href="Review.dc.html" style="height: 52px; border-radius: 14px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">ادامه با طرح {{cur.name}}</a>
+  </footer>
+  <sc-if value="{{showCompare}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; flex-direction: column; justify-content: flex-end">
+      <div role="dialog" aria-label="مقایسه همه طرح‌ها" style="background: #FFFFFF; border-radius: 20px 20px 0 0; max-height: 780px; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 12px; padding-right: 20px; border-bottom: 1px solid #E2E8F0">
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">مقایسه همه طرح‌ها</span><span style="font-size: 12px; color: #475569">همه مبالغ به تومان · برای انتخاب، روی نام طرح بزنید</span></div>
+          <button type="button" onClick="{{close}}" aria-label="بستن" style="width: 44px; height: 44px; border: 0; background: none; color: #0F172A; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div style="overflow-y: auto; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px">
+            <sc-for list="{{plans}}" as="p" hint-placeholder-count="6">
+              <button type="button" onClick="{{p.pickClose}}" aria-pressed="{{p.pressed}}" style="{{p.headStyle}}">{{p.name}}</button>
+            </sc-for>
+          </div>
+          <sc-for list="{{compare}}" as="r" hint-placeholder-count="8">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid #F1F5F9">
+              <span style="font-size: 12px; font-weight: 700; color: #334155">{{r.label}}</span>
+              <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px">
+                <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6">
+                  <div style="{{c.style}}"><span style="{{c.vStyle}}">{{c.v}}</span><span style="font-size: 10px; color: #475569">{{c.u}}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{showTerms}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; flex-direction: column; justify-content: flex-end">
+      <div role="dialog" aria-label="شرایط و استثنائات" style="background: #FFFFFF; border-radius: 20px 20px 0 0; max-height: 780px; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 20px 8px 8px; border-bottom: 1px solid #E2E8F0">
+          <span style="font-size: 16px; font-weight: 800">شرایط و استثنائات طرح حامی</span>
+          <button type="button" onClick="{{close}}" aria-label="بستن" style="width: 44px; height: 44px; border: 0; background: none; color: #0F172A; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div style="overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.8">
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700">خطرهای تحت پوشش</span><span style="color: #475569">[فهرست خطرها از بیمه‌گر]</span></div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700">استثنائات</span><span style="color: #475569">[موارد خارج از پوشش از بیمه‌گر]</span></div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700">شرایط پوشش جنگ</span><span style="color: #475569">[شرایط از بیمه‌گر]</span></div>
+          <a href="#" style="font-size: 13px">دریافت PDF کامل شرایط عمومی</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 1, sheet: null }; }
+  renderVals() {
+    const data = [
+      ['۱','۲٬۰۰۰','۱٬۰۰۰','۵۰۰','۵۰','۵۰','۱۲۰','۴۰۰','۲٬۹۱۹٬۰۷۰','۲٬۶۵۳٬۷۰۰','۲۶۵٬۳۷۰'],
+      ['۲','۴٬۰۰۰','۲٬۰۰۰','۱٬۰۰۰','۱۰۰','۱۰۰','۲۴۰','۸۰۰','۵٬۸۳۸٬۰۳۰','۵٬۳۰۷٬۳۰۰','۵۳۰٬۷۳۰'],
+      ['۳','۵٬۰۰۰','۲٬۵۰۰','۱٬۲۵۰','۱۲۵','۱۲۵','۳۰۰','۱٬۰۰۰','۷٬۲۹۷٬۵۱۰','۶٬۶۳۴٬۱۰۰','۶۶۳٬۴۱۰'],
+      ['۴','۶٬۰۰۰','۳٬۰۰۰','۱٬۵۰۰','۱۵۰','۱۵۰','۳۶۰','۱٬۲۰۰','۸٬۷۵۷٬۱۰۰','۷٬۹۶۱٬۰۰۰','۷۹۶٬۱۰۰'],
+      ['۵','۸٬۰۰۰','۴٬۰۰۰','۲٬۰۰۰','۲۰۰','۲۰۰','۴۸۰','۱٬۶۰۰','۱۱٬۶۷۶٬۰۶۰','۱۰٬۶۱۴٬۶۰۰','۱٬۰۶۱٬۴۶۰'],
+      ['۶','۱۰٬۰۰۰','۵٬۰۰۰','۲٬۵۰۰','۲۵۰','۲۵۰','۶۰۰','۲٬۰۰۰','۱۴٬۵۹۵٬۱۳۰','۱۳٬۲۶۸٬۳۰۰','۱٬۳۲۶٬۸۳۰']
+    ];
+    const labels = ['ساختمان و تأسیسات','مسئولیت در قبال همسایگان','فوت و نقص عضو','هزینه پزشکی','هزینه اسکان','هزینه پاکسازی','اتومبیل'];
+    const fa = s => String(s).replace(/\d/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]).replace('.', '٫');
+    const num = s => Number(s.replace(/٬/g, '').replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));
+    const amt = m => m >= 1000 ? fa(m / 1000) + ' میلیارد تومان' : fa(m) + ' میلیون تومان';
+    const names = ['یاس', 'نسترن', 'شبنم', 'نیلوفر', 'آلاله', 'سپیده'];
+    const sel = this.state.sel;
+    const base = 'height: 68px; border-radius: 12px; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; cursor: pointer;';
+    const plans = data.map((d, i) => ({
+      n: d[0], name: names[i], building: fa(num(d[1]) / 1000), pressed: i === sel ? 'true' : 'false',
+      style: base + (i === sel ? ' border: 2px solid #1D4ED8; background: #EFF6FF; color: #1D4ED8;' : ' border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A;'),
+      pick: () => this.setState({ sel: i }),
+      pickClose: () => this.setState({ sel: i, sheet: null }),
+      headStyle: 'min-height: 40px; padding: 0; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;' + (i === sel ? ' border: 2px solid #1D4ED8; background: #EFF6FF; color: #1D4ED8;' : ' border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A;')
+    }));
+    const cell = i => 'display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 6px; text-align: center;' + (i === sel ? ' background: #EFF6FF;' : '');
+    const short = m => m >= 1000 ? { v: fa(m / 1000), u: 'میلیارد' } : { v: fa(m), u: 'میلیون' };
+    const compare = labels.map((l, k) => ({ label: l, cells: data.map((dd, i) => Object.assign(short(num(dd[k + 1])), { style: cell(i), vStyle: 'font-size: 13px; font-weight: 700' })) }));
+    compare.push({ label: 'حق بیمه با مالیات', cells: data.map((dd, i) => ({ v: dd[8], u: 'تومان', style: cell(i), vStyle: 'font-size: 10px; font-weight: 700' })) });
+    const d = data[sel];
+    const cur = { n: d[0], name: names[sel], premium: d[8], net: d[9], tax: d[10], rows: labels.map((l, k) => ({ label: l, value: amt(num(d[k + 1])) })) };
+    const sheet = this.state.sheet;
+    return { plans, cur, compare,
+      showCompare: sheet === 'compare', showTerms: sheet === 'terms',
+      openCompare: () => this.setState({ sheet: 'compare' }),
+      openTerms: () => this.setState({ sheet: 'terms' }),
+      close: () => this.setState({ sheet: null }) };
+  }
+}
+</script>
+</body>
+</html>

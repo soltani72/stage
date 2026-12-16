@@ -37,9 +37,30 @@
     .layout { flex-direction: column; align-items: center; padding: 12px; }
     aside.notes { width: 100%; max-width: 560px; max-height: none; }
   }
+  .mbar, #sheet { display: none; }
+  @media (max-width: 600px) {
+    body { height: 100dvh; overflow: hidden; }
+    header.top, nav.steps, aside.notes, .pager { display: none; }
+    .layout { padding: 0; gap: 0; display: block; }
+    .stage { display: block; }
+    .phone { width: 100vw; height: calc(100dvh - 44px); padding: 0; border-radius: 0; box-shadow: none; background: #F4F6FA; }
+    .screen { width: 100%; height: 100%; transform: none; border-radius: 0; }
+    .screen iframe { width: 100%; height: 100%; }
+    .mbar { display: flex; height: 44px; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; background: #0F172A; color: #fff; font-size: 13px; }
+    .mbar b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mbar button { flex: none; font: inherit; font-size: 13px; min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #475569; background: #1E293B; color: #fff; }
+    body.sheet-open #sheet { display: block; position: fixed; inset: 44px 0 0 0; overflow-y: auto; background: var(--bg); padding: 12px; z-index: 10; }
+    #sheet .slist { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    #sheet .slist button { font: inherit; font-size: 14px; text-align: start; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #CBD5E1; background: #fff; color: var(--ink); }
+    #sheet .slist button[aria-current="step"] { border: 2px solid var(--blue); background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+    #sheet .card { margin-bottom: 12px; }
+    #sheet .links { margin: 4px 0 14px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
+<div class="mbar"><b id="mTitle"></b><button type="button" id="mMenu" aria-expanded="false">مراحل و یادداشت‌ها</button></div>
+<div id="sheet" aria-label="مراحل و یادداشت‌ها"></div>
 <header class="top">
   <div>
     <h1>بازطراحی فرم بیمه آتش‌سوزی با پوشش جنگ — قسطا</h1>
@@ -112,8 +133,29 @@
     steps.appendChild(b);
   });
 
+  const sheet = document.getElementById('sheet');
+  const mMenu = document.getElementById('mMenu');
+  sheet.innerHTML = '<div class="slist" id="slist"></div>' +
+    document.querySelector('header.top .links').outerHTML +
+    [...document.querySelectorAll('aside.notes .card:not(.cur)')].map(c => c.outerHTML).join('');
+  const slist = document.getElementById('slist');
+  screens.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = s.title;
+    b.onclick = () => { go(i); toggleSheet(false); };
+    slist.appendChild(b);
+  });
+  function toggleSheet(open) {
+    document.body.classList.toggle('sheet-open', open);
+    mMenu.setAttribute('aria-expanded', open);
+    mMenu.textContent = open ? 'بستن' : 'مراحل و یادداشت‌ها';
+  }
+  mMenu.onclick = () => toggleSheet(!document.body.classList.contains('sheet-open'));
+
   function show(i) {
     cur = i;
+    slist.querySelectorAll('button').forEach((b, j) => j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+    document.getElementById('mTitle').textContent = screens[i].title;
     steps.querySelectorAll('button').forEach((b, j) => {
       if (j === i) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
       else b.removeAttribute('aria-current');
@@ -128,7 +170,13 @@
   function go(i) { frame.src = 'design/' + screens[i].file; show(i); }
 
   // وقتی کاربر داخل صفحه روی دکمه‌ها می‌زند، نوار مراحل همراهش جابه‌جا شود
+  const mobile = matchMedia('(max-width: 600px)');
+  function applyFill() {
+    try { frame.contentDocument.documentElement.classList.toggle('fill', mobile.matches); } catch (e) {}
+  }
+  mobile.addEventListener('change', () => { applyFill(); fit(); });
   frame.addEventListener('load', () => {
+    applyFill();
     try {
       const name = frame.contentWindow.location.pathname.split('/').pop();
       const i = screens.findIndex(s => s.file === name);

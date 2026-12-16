@@ -124,3 +124,12 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* حالت تمام‌صفحه روی گوشی: صفحه به اندازه صفحه‌نمایش کش می‌آید و محتوای وسط اسکرول می‌خورد */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'html.fill,html.fill body{height:100%;overflow:hidden}' +
+    'html.fill [style*="height: 844px"]{width:100%!important;height:100dvh!important}' +
+    'html.fill [style*="height: 844px"]>main{overflow-y:auto;min-height:0}';
+  document.head.appendChild(st);
+})();

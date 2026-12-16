@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازطراحی بیمه آتش‌سوزی با پوشش جنگ — نمونه تعاملی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --bg:#EEF1F6; --blue:#1D4ED8; --blue-soft:#EFF6FF; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: Vazirmatn, sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+  header.top { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; }
+  header.top h1 { margin: 0; font-size: 17px; font-weight: 800; }
+  header.top p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .links { display: flex; gap: 14px; font-size: 13px; }
+  .links a { color: var(--blue); }
+  nav.steps { display: flex; gap: 6px; overflow-x: auto; padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+  nav.steps button { flex: none; font: inherit; font-size: 13px; padding: 8px 12px; min-height: 40px; border-radius: 10px; border: 1px solid #CBD5E1; background: #fff; color: var(--ink); cursor: pointer; }
+  nav.steps button[aria-current="step"] { border: 2px solid var(--blue); background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+  .layout { flex: 1; min-height: 0; display: flex; gap: 24px; padding: 20px; justify-content: center; align-items: flex-start; }
+  .stage { flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .phone { width: calc(390px * var(--s, 1) + 20px); height: calc(844px * var(--s, 1) + 20px); padding: 10px; border-radius: 44px; background: #0F172A; box-shadow: 0 12px 40px rgba(15,23,42,.25); }
+  .screen { width: 390px; height: 844px; transform: scale(var(--s, 1)); transform-origin: top right; border-radius: 34px; overflow: hidden; background: #F4F6FA; }
+  .screen iframe { width: 390px; height: 844px; border: 0; display: block; }
+  .pager { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  .pager button { font: inherit; font-size: 13px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #CBD5E1; background: #fff; cursor: pointer; }
+  .pager button:disabled { opacity: .45; cursor: default; }
+  aside.notes { width: 360px; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .card h2 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+  .card ul { margin: 0; padding-inline-start: 18px; font-size: 13px; line-height: 1.9; color: #334155; }
+  .card p { margin: 0; font-size: 13px; line-height: 1.8; color: #334155; }
+  .card.cur { border-color: #BFDBFE; background: var(--blue-soft); }
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; align-items: center; padding: 12px; }
+    aside.notes { width: 100%; max-width: 560px; max-height: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>بازطراحی فرم بیمه آتش‌سوزی با پوشش جنگ — قسطا</h1>
+    <p>نمونه تعاملی برای بررسی تیم · فلوی جدید: ۱۲ سؤال و ۳ صفحه میانی ← ۴ مرحله · موارد داخل [ ] جای‌نگهدار هستند</p>
+  </div>
+  <div class="links">
+    <a href="https://github.com/soltani72/stage/blob/main/CLAUDE.md" target="_blank" rel="noopener">یادداشت کامل طرح</a>
+    <a href="https://github.com/soltani72/stage/issues/new" target="_blank" rel="noopener">ثبت نظر</a>
+  </div>
+</header>
+
+<nav class="steps" id="steps" aria-label="صفحه‌ها"></nav>
+
+<div class="layout">
+  <div class="stage">
+    <div class="phone" id="phone"><div class="screen"><iframe id="frame" title="پیش‌نمایش صفحه"></iframe></div></div>
+    <div class="pager">
+      <button type="button" id="prev">→ قبلی</button>
+      <span id="pos"></span>
+      <button type="button" id="next">بعدی ←</button>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <div class="card cur"><h2 id="curTitle"></h2><p id="curDesc"></p></div>
+    <div class="card"><h2>تصمیم‌های کلیدی</h2><ul>
+      <li>OTP اول فلو، نه در پرداخت (تأیید شماره + امکان پیگیری رهاشده‌ها)</li>
+      <li>نام و نام خانوادگی از استعلام کد ملی؛ پرسیده نمی‌شود</li>
+      <li>آدرس، استان و شهر از استعلام کد پستی</li>
+      <li>دو کد پستی جدا: ملک مورد بیمه و محل سکونت بیمه‌گذار (با میانبُر «همان ملک»)</li>
+      <li>تأیید صحت اطلاعات یک بار، در صفحه خلاصه</li>
+      <li>پرداخت اقساطی با قسطا کنار پرداخت نقدی</li>
+      <li>صدور آنی نیست: بیمه‌نامه دو روز بعد صادر و پیامک می‌شود</li>
+    </ul></div>
+    <div class="card"><h2>حالت‌های خطا (هنوز طراحی نشده)</h2><ul>
+      <li>کد ملی و موبایل در شاهکار مطابقت ندارند</li>
+      <li>OTP اشتباه یا منقضی، سقف تلاش</li>
+      <li>کد پستی در سامانه یافت نشد ← ورود دستی آدرس + بررسی کارشناس</li>
+      <li>کاربر زیر ۱۸ سال</li>
+      <li>ملک خارج از پوشش این محصول</li>
+      <li>پرداخت ناموفق یا برگشت از درگاه ← بازگشت به خلاصه با اطلاعات حفظ‌شده</li>
+      <li>خروج وسط فلو ← ذخیره پیش‌نویس و پیامک یادآوری</li>
+    </ul></div>
+    <div class="card"><h2>باید از بیمه‌گر پرسید</h2><ul>
+      <li>مدت بیمه‌نامه و تاریخ شروع پوشش</li>
+      <li>آیا نوع کاربری، متراژ یا سال ساخت روی نرخ اثر دارد؟</li>
+      <li>شرایط و استثنائات پوشش جنگ</li>
+      <li>شرایط اقساط (تعداد، کارمزد، پیش‌پرداخت)</li>
+    </ul></div>
+  </aside>
+</div>
+
+<script>
+  const screens = [
+    { file: 'Main.dc.html', title: '۰ — معرفی', desc: 'چهار مرحله، مدارک لازم (کد ملی، موبایل به نام خود، کد پستی) و حداقل حق بیمه.' },
+    { file: 'Identity.dc.html', title: '۱ — هویت و تأیید موبایل', desc: 'کد ملی، تاریخ تولد با ماسک ۱۳۷۰/۰۱/۰۱، موبایل و OTP همین‌جا. نام از ثبت‌احوال/شاهکار خوانده می‌شود.' },
+    { file: 'Property.dc.html', title: '۲ — ملک (استعلام کد پستی)', desc: 'دو کد پستی جدا: ملک مورد بیمه + کاربری، و محل سکونت بیمه‌گذار. میانبر «همان ملکی است که بیمه می‌شود» را امتحان کنید.' },
+    { file: 'Plan.dc.html', title: '۳ — انتخاب طرح', desc: '۶ طرح حامی بیمه ایران. روی کارت‌ها بزنید؛ «مقایسه همه طرح‌ها» و «شرایط و استثنائات» هم باز می‌شوند.' },
+    { file: 'Review.dc.html', title: '۴ — خلاصه و پرداخت', desc: 'خلاصه با «ویرایش» برای هر بخش، پرداخت یکجا یا قسطی با قسطا. بدون تیک تأیید، دکمه غیرفعال است.' },
+    { file: 'Done.dc.html', title: '۵ — ثبت درخواست', desc: 'پرداخت انجام شد و درخواست ثبت شد؛ شماره پیگیری و مراحل صدور. بیمه‌نامه دو روز بعد صادر می‌شود.' }
+  ];
+  const frame = document.getElementById('frame');
+  const steps = document.getElementById('steps');
+  let cur = 0;
+
+  screens.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = s.title;
+    b.onclick = () => go(i);
+    steps.appendChild(b);
+  });
+
+  function show(i) {
+    cur = i;
+    steps.querySelectorAll('button').forEach((b, j) => {
+      if (j === i) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      else b.removeAttribute('aria-current');
+    });
+    document.getElementById('curTitle').textContent = screens[i].title;
+    document.getElementById('curDesc').textContent = screens[i].desc;
+    document.getElementById('pos').textContent = (i + 1).toLocaleString('fa') + ' از ' + screens.length.toLocaleString('fa');
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === screens.length - 1;
+    history.replaceState(null, '', '#' + screens[i].file.replace('.dc.html', ''));
+  }
+  function go(i) { frame.src = 'design/' + screens[i].file; show(i); }
+
+  // وقتی کاربر داخل صفحه روی دکمه‌ها می‌زند، نوار مراحل همراهش جابه‌جا شود
+  frame.addEventListener('load', () => {
+    try {
+      const name = frame.contentWindow.location.pathname.split('/').pop();
+      const i = screens.findIndex(s => s.file === name);
+      if (i >= 0 && i !== cur) show(i);
+    } catch (e) { /* ignore */ }
+  });
+
+  document.getElementById('prev').onclick = () => cur > 0 && go(cur - 1);
+  document.getElementById('next').onclick = () => cur < screens.length - 1 && go(cur + 1);
+
+  function fit() {
+    const narrow = window.innerWidth <= 900;
+    const availH = window.innerHeight - document.querySelector('.layout').getBoundingClientRect().top - 90;
+    const availW = window.innerWidth - 40;
+    const s = Math.min(1, (narrow ? availW : Math.max(availH, 480)) / (narrow ? 410 : 864));
+    document.getElementById('phone').style.setProperty('--s', Math.max(0.5, s).toFixed(3));
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  const start = screens.findIndex(s => '#' + s.file.replace('.dc.html', '') === location.hash);
+  go(start >= 0 ? start : 0);
+</script>
+</body>
+</html>
